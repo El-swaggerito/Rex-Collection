@@ -8,4 +8,4 @@ export function formatNGN(ngn: number) {
     currency: 'NGN',
     maximumFractionDigits: 0,
   }).format(ngn);
-
+}
