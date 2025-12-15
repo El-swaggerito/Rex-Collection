@@ -1,0 +1,52 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Eye, ShoppingBag } from 'lucide-react';
+import { Product } from '../data/products';
+interface ProductCardProps {
+  product: Product;
+}
+export function ProductCard({
+  product
+}: ProductCardProps) {
+  return <motion.div initial={{
+    opacity: 0,
+    y: 20
+  }} whileInView={{
+    opacity: 1,
+    y: 0
+  }} viewport={{
+    once: true
+  }} transition={{
+    duration: 0.5
+  }} className="group relative">
+      <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+        <img src={product.image} alt={product.name} className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+
+        {/* Overlay Actions */}
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+
+        <div className="absolute bottom-4 left-0 right-0 px-4 flex justify-between items-center opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          <Link to={`/product/${product.id}`} className="flex-1 bg-white text-black py-3 px-4 text-sm font-medium uppercase tracking-wider hover:bg-black hover:text-white transition-colors text-center mr-2">
+            Quick View
+          </Link>
+          <button className="bg-white text-black p-3 hover:bg-black hover:text-white transition-colors" aria-label="Add to cart">
+            <ShoppingBag className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex justify-between items-start">
+        <div>
+          <h3 className="text-sm font-medium text-gray-900 group-hover:text-gray-600 transition-colors">
+            <Link to={`/product/${product.id}`}>
+              <span aria-hidden="true" className="absolute inset-0" />
+              {product.name}
+            </Link>
+          </h3>
+          <p className="mt-1 text-sm text-gray-500">{product.category}</p>
+        </div>
+        <p className="text-sm font-medium text-gray-900">${product.price}</p>
+      </div>
+    </motion.div>;
+}

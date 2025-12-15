@@ -1,0 +1,118 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ShoppingBag, Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+export function Navigation() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+  const navLinks = [{
+    name: 'Home',
+    path: '/'
+  }, {
+    name: 'Shop',
+    path: '/shop'
+  }, {
+    name: 'About',
+    path: '/about'
+  }, {
+    name: 'Contact',
+    path: '/contact'
+  }];
+  return <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex items-center justify-between">
+          {/* Mobile Menu Button */}
+          <button className="md:hidden p-2 -ml-2 text-black" onClick={() => setIsOpen(true)} aria-label="Open menu">
+            <Menu className="h-6 w-6" />
+          </button>
+
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2 z-50">
+            <img src="/rex_logo.jpg" alt="REX Logo" className="h-10 w-10 object-contain mix-blend-multiply" />
+            <span className="text-xl font-bold tracking-widest text-black hidden sm:block">
+              REX
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            {navLinks.map(link => <Link key={link.name} to={link.path} className={`text-sm font-medium uppercase tracking-wider hover:text-gray-600 transition-colors ${location.pathname === link.path ? 'text-black border-b-2 border-black' : 'text-gray-800'}`}>
+                {link.name}
+              </Link>)}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center space-x-4">
+            <button className="p-2 text-black hover:text-gray-600 transition-colors" aria-label="Search">
+              <Search className="h-5 w-5" />
+            </button>
+            <button className="p-2 text-black hover:text-gray-600 transition-colors relative" aria-label="Cart">
+              <ShoppingBag className="h-5 w-5" />
+              <span className="absolute top-1 right-1 h-2 w-2 bg-black rounded-full"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && <>
+            <motion.div initial={{
+          opacity: 0
+        }} animate={{
+          opacity: 1
+        }} exit={{
+          opacity: 0
+        }} className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setIsOpen(false)} />
+            <motion.div initial={{
+          x: '-100%'
+        }} animate={{
+          x: 0
+        }} exit={{
+          x: '-100%'
+        }} transition={{
+          type: 'tween',
+          duration: 0.3
+        }} className="fixed top-0 left-0 bottom-0 w-[80%] max-w-sm bg-white z-50 md:hidden flex flex-col shadow-2xl">
+              <div className="p-6 flex justify-between items-center border-b">
+                <Link to="/" className="flex items-center gap-2">
+                  <img src="/rex_logo.jpg" alt="REX Logo" className="h-8 w-8 object-contain mix-blend-multiply" />
+                  <span className="text-lg font-bold tracking-widest text-black">
+                    REX
+                  </span>
+                </Link>
+                <button onClick={() => setIsOpen(false)} className="p-2 -mr-2">
+                  <X className="h-6 w-6" />
+                </button>
+              </div>
+              <nav className="flex-1 p-6 flex flex-col space-y-6">
+                {navLinks.map(link => <Link key={link.name} to={link.path} className="text-2xl font-medium text-black uppercase tracking-wide" onClick={() => setIsOpen(false)}>
+                    {link.name}
+                  </Link>)}
+              </nav>
+              <div className="p-6 border-t bg-gray-50">
+                <p className="text-sm text-gray-500 mb-4">
+                  © 2024 REX Clothing
+                </p>
+                <div className="flex space-x-4">
+                  {/* Social placeholders */}
+                  <div className="w-8 h-8 bg-gray-200 rounded-full"></div>
+                  <div className="w-8 h-8 bg-gray-200 rounded-full"></div>
+                </div>
+              </div>
+            </motion.div>
+          </>}
+      </AnimatePresence>
+    </header>;
+}

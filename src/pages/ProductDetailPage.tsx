@@ -1,0 +1,107 @@
+import React, { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Star, Truck, Shield, ArrowLeft } from 'lucide-react';
+import { Button } from '../components/Button';
+import { products } from '../data/products';
+export function ProductDetailPage() {
+  const {
+    id
+  } = useParams();
+  const product = products.find(p => p.id === id) || products[0];
+  const [selectedSize, setSelectedSize] = useState<string>('');
+  const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  return <div className="pt-24 pb-20 min-h-screen bg-white">
+      <div className="container mx-auto px-4 md:px-6">
+        <Link to="/shop" className="inline-flex items-center text-gray-500 hover:text-black mb-8 transition-colors">
+          <ArrowLeft className="h-4 w-4 mr-2" /> Back to Shop
+        </Link>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          {/* Image Gallery */}
+          <div className="space-y-4">
+            <motion.div initial={{
+            opacity: 0
+          }} animate={{
+            opacity: 1
+          }} className="aspect-[3/4] bg-gray-100 overflow-hidden w-full">
+              <img src={product.image} alt={product.name} className="h-full w-full object-cover object-center" />
+            </motion.div>
+            <div className="grid grid-cols-4 gap-4">
+              {[1, 2, 3, 4].map(i => <div key={i} className="aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity">
+                  <img src={product.image} alt={`View ${i}`} className="h-full w-full object-cover" />
+                </div>)}
+            </div>
+          </div>
+
+          {/* Product Info */}
+          <div className="flex flex-col">
+            <div className="mb-8">
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                {product.name}
+              </h1>
+              <div className="flex items-center justify-between">
+                <p className="text-2xl font-medium">${product.price}</p>
+                <div className="flex items-center gap-1 text-sm text-gray-600">
+                  <Star className="h-4 w-4 fill-black text-black" />
+                  <span className="font-medium text-black">4.8</span>
+                  <span>(120 reviews)</span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-gray-600 leading-relaxed mb-8">
+              {product.description} Designed with precision and crafted from
+              premium materials to ensure longevity and comfort. A staple piece
+              for any modern wardrobe.
+            </p>
+
+            <div className="mb-8">
+              <div className="flex justify-between mb-4">
+                <span className="font-medium">Select Size</span>
+                <button className="text-sm text-gray-500 underline hover:text-black">
+                  Size Guide
+                </button>
+              </div>
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                {sizes.map(size => <button key={size} onClick={() => setSelectedSize(size)} className={`h-12 flex items-center justify-center border transition-all ${selectedSize === size ? 'border-black bg-black text-white' : 'border-gray-200 hover:border-black text-gray-900'}`}>
+                    {size}
+                  </button>)}
+              </div>
+            </div>
+
+            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize}>
+              {selectedSize ? 'Add to Cart' : 'Select a Size'}
+            </Button>
+
+            <div className="space-y-4 border-t border-gray-100 pt-6">
+              <div className="flex items-center gap-3 text-sm text-gray-600">
+                <Truck className="h-5 w-5" />
+                <span>Free shipping on orders over $200</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-gray-600">
+                <Shield className="h-5 w-5" />
+                <span>2-year quality guarantee</span>
+              </div>
+            </div>
+
+            {/* Accordion Details */}
+            <div className="mt-12 space-y-4">
+              <div className="border-b border-gray-200 pb-4">
+                <h3 className="font-medium mb-2">Fabric & Care</h3>
+                <p className="text-sm text-gray-500">
+                  100% Cotton. Machine wash cold, tumble dry low.
+                </p>
+              </div>
+              <div className="border-b border-gray-200 pb-4">
+                <h3 className="font-medium mb-2">Shipping & Returns</h3>
+                <p className="text-sm text-gray-500">
+                  Free standard shipping. 30-day return policy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>;
+}
