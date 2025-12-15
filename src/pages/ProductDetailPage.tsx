@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Star, Truck, Shield, ArrowLeft } from 'lucide-react';
 import { Button } from '../components/Button';
 import { products } from '../data/products';
+import { toNGN, formatNGN } from '../utils/currency';
 export function ProductDetailPage() {
   const {
     id
@@ -41,7 +42,7 @@ export function ProductDetailPage() {
                 {product.name}
               </h1>
               <div className="flex items-center justify-between">
-                <p className="text-2xl font-medium">${product.price}</p>
+                <p className="text-2xl font-medium">{formatNGN(toNGN(product.price))}</p>
                 <div className="flex items-center gap-1 text-sm text-gray-600">
                   <Star className="h-4 w-4 fill-black text-black" />
                   <span className="font-medium text-black">4.8</span>
@@ -77,7 +78,7 @@ export function ProductDetailPage() {
             <div className="space-y-4 border-t border-gray-100 pt-6">
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Truck className="h-5 w-5" />
-                <span>Free shipping on orders over $200</span>
+                <span>Free shipping on orders over {formatNGN(toNGN(200))}</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Shield className="h-5 w-5" />

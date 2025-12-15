@@ -11,7 +11,7 @@ export function HomePage() {
       {/* Hero Section */}
       <section className="relative h-screen w-full overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=2070" alt="Hero Background" className="h-full w-full object-cover object-center" />
+          <img src="/hero.jpeg" alt="Hero Background" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
@@ -35,12 +35,12 @@ export function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/shop">
-                <Button size="lg" className="bg-white text-black hover:bg-gray-100 border-none">
+                <Button size="lg" className=" text-black hover:bg-white hover:text-black border-none">
                   Shop Collection
                 </Button>
               </Link>
               <Link to="/about">
-                <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-black">
+                <Button size="lg" variant="outline" className="text-white border-white ">
                   Our Story
                 </Button>
               </Link>
@@ -55,13 +55,13 @@ export function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[{
             title: 'Tops',
-            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800'
+            image: '/tees.jpeg'
           }, {
             title: 'Bottoms',
-            image: 'https://images.unsplash.com/photo-1517445312882-56fd69f279f0?auto=format&fit=crop&q=80&w=800'
+            image: '/tees1.jpeg'
           }, {
             title: 'Outerwear',
-            image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800'
+            image: '/outerwear.jpeg'
           }].map((collection, index) => <motion.div key={collection.title} initial={{
             opacity: 0,
             y: 20
@@ -158,7 +158,7 @@ export function HomePage() {
                 </div>
               </div>
               <Link to="/about">
-                <Button variant="white" className="bg-white text-black hover:bg-gray-200">
+                <Button variant="primary" className="bg-white text-black hover:bg-gray-200">
                   Read Our Story
                 </Button>
               </Link>
@@ -175,7 +175,7 @@ export function HomePage() {
           }} transition={{
             duration: 0.8
           }} className="relative aspect-square md:aspect-[4/3]">
-              <img src="https://images.unsplash.com/photo-1503341455253-b2e72333dbdb?auto=format&fit=crop&q=80&w=1600" alt="Lifestyle" className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+              <img src="/lifestyle.jpeg" alt="Lifestyle" className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
             </motion.div>
           </div>
         </div>

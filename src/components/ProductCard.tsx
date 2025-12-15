@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, ShoppingBag } from 'lucide-react';
 import { Product } from '../data/products';
+import { toNGN, formatNGN } from '../utils/currency';
 interface ProductCardProps {
   product: Product;
 }
@@ -46,7 +47,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-gray-500">{product.category}</p>
         </div>
-        <p className="text-sm font-medium text-gray-900">${product.price}</p>
+        <p className="text-sm font-medium text-gray-900">{formatNGN(toNGN(product.price))}</p>
       </div>
     </motion.div>;
 }
