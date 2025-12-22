@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useCart } from '../context/CartContext';
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { count } = useCart();
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -57,10 +59,10 @@ export function Navigation() {
             <button className="p-2 text-black hover:text-gray-600 transition-colors" aria-label="Search">
               <Search className="h-5 w-5" />
             </button>
-            <button className="p-2 text-black hover:text-gray-600 transition-colors relative" aria-label="Cart">
+            <Link to="/cart" className="p-2 text-black hover:text-gray-600 transition-colors relative" aria-label="Cart">
               <ShoppingBag className="h-5 w-5" />
-              <span className="absolute top-1 right-1 h-2 w-2 bg-black rounded-full"></span>
-            </button>
+              {count > 0 && <span className="absolute -top-1 -right-1 min-w-[18px] h-5 px-1 bg-black text-white text-xs rounded-full flex items-center justify-center">{count}</span>}
+            </Link>
           </div>
         </div>
       </div>

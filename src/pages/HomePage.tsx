@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
-import { products } from '../data/products';
+import { priceListProducts } from '../data/pricelist';
 export function HomePage() {
-  const featuredProducts = products.slice(0, 4);
+  const featuredProducts = priceListProducts.slice(0, 4);
   return <div className="w-full">
       {/* Hero Section */}
       <section className="relative h-screen w-full overflow-hidden">
@@ -55,10 +55,10 @@ export function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[{
             title: 'Tops',
-            image: '/tees.jpeg'
+            image: '/Top.jpg'
           }, {
             title: 'Bottoms',
-            image: '/tees1.jpeg'
+            image: '/Bottom.jpg'
           }, {
             title: 'Outerwear',
             image: '/outerwear.jpeg'
@@ -106,7 +106,7 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {featuredProducts.map(product => <ProductCard key={product.id} product={product} />)}
+            {featuredProducts.map(product => <ProductCard key={product.id} product={product} useRawNGN />)}
           </div>
 
           <div className="mt-12 text-center md:hidden">

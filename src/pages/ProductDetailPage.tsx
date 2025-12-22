@@ -3,15 +3,22 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Star, Truck, Shield, ArrowLeft } from 'lucide-react';
 import { Button } from '../components/Button';
-import { products } from '../data/products';
-import { toNGN, formatNGN } from '../utils/currency';
+import { priceListProducts } from '../data/pricelist';
+import { pricelistImages } from '../data/pricelistImages';
+import { formatNGN, toNGN } from '../utils/currency';
+import { useCart } from '../context/CartContext';
+import { useToast } from '../components/ToastProvider';
 export function ProductDetailPage() {
   const {
     id
   } = useParams();
-  const product = products.find(p => p.id === id) || products[0];
+  const product = priceListProducts.find(p => p.id === id) || priceListProducts[0];
+  const images = pricelistImages[product.id] || [product.image];
+  const [selectedImageIdx, setSelectedImageIdx] = useState<number>(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  const { addItem } = useCart();
+  const { show } = useToast();
   return <div className="pt-24 pb-20 min-h-screen bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <Link to="/shop" className="inline-flex items-center text-gray-500 hover:text-black mb-8 transition-colors">
@@ -26,12 +33,12 @@ export function ProductDetailPage() {
           }} animate={{
             opacity: 1
           }} className="aspect-[3/4] bg-gray-100 overflow-hidden w-full">
-              <img src={product.image} alt={product.name} className="h-full w-full object-cover object-center" />
+              <img src={images[selectedImageIdx]} alt={product.name} className="h-full w-full object-cover object-center" />
             </motion.div>
             <div className="grid grid-cols-4 gap-4">
-              {[1, 2, 3, 4].map(i => <div key={i} className="aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity">
-                  <img src={product.image} alt={`View ${i}`} className="h-full w-full object-cover" />
-                </div>)}
+              {images.map((img, i) => <button key={i} onClick={() => setSelectedImageIdx(i)} className={`aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity ${selectedImageIdx === i ? 'ring-2 ring-black' : ''}`}>
+                  <img src={img} alt={`View ${i + 1}`} className="h-full w-full object-cover" />
+                </button>)}
             </div>
           </div>
 
@@ -42,7 +49,7 @@ export function ProductDetailPage() {
                 {product.name}
               </h1>
               <div className="flex items-center justify-between">
-                <p className="text-2xl font-medium">{formatNGN(toNGN(product.price))}</p>
+                <p className="text-2xl font-medium">{formatNGN(product.price)}</p>
                 <div className="flex items-center gap-1 text-sm text-gray-600">
                   <Star className="h-4 w-4 fill-black text-black" />
                   <span className="font-medium text-black">4.8</span>
@@ -71,7 +78,17 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize}>
+            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize} onClick={() => {
+            addItem({
+              id: product.id,
+              name: product.name,
+              price: product.price,
+              image: product.image,
+              category: product.category,
+              variant: selectedSize
+            }, 1);
+            show('Added to cart');
+          }}>
               {selectedSize ? 'Add to Cart' : 'Select a Size'}
             </Button>
 
