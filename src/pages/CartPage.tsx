@@ -2,11 +2,12 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { formatNGN } from '../utils/currency';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Trash, Loader2 } from 'lucide-react';
 import { sendCheckoutForm, getEmailEnv } from '../services/email';
 import { uploadToImgbb } from '../services/imgbb';
 import { useToast } from '../components/ToastProvider';
 export function CartPage() {
-  const { items, total } = useCart();
+  const { items, total, remove, clear } = useCart();
   const [showItems, setShowItems] = useState(false);
   const [fullName, setFullName] = useState('');
   const [address, setAddress] = useState('');
@@ -16,6 +17,7 @@ export function CartPage() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
   const { show } = useToast();
   const { serviceId, templateId, publicKey } = getEmailEnv();
@@ -56,6 +58,7 @@ export function CartPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit || !formRef.current) return;
+    setSubmitting(true);
     const itemsSummary = items.map(i => `${i.name}${i.variant ? ` (${i.variant})` : ''} x${i.qty}`).join('; ');
     const hiddenItems = itemsSummary;
     const form = formRef.current;
@@ -90,12 +93,25 @@ export function CartPage() {
       if (res.status === 200) {
         show('Order submitted');
         setSubmitted(true);
+        clear();
+        setFullName('');
+        setAddress('');
+        setPhone('');
+        setEmail('');
+        setInstructions('');
+        setFile(null);
+        setPreview(null);
+        try {
+          form.reset();
+        } catch {}
       } else {
         show(`Submission failed (${res.status})`);
       }
     } catch (err: any) {
       console.error('EmailJS submission error', err);
       show(err?.text ?? 'Submission failed');
+    } finally {
+      setSubmitting(false);
     }
   }
   return <div className="pt-24 pb-20 bg-white">
@@ -145,7 +161,7 @@ export function CartPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <p className="text-sm text-gray-700 mb-3">Upload payment screenshot (JPG, PNG, PDF · max 5MB)</p>
-                    <input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={onFileChange} name="payment_file_local" />
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={onFileChange} id="payment_file_local" />
                     {file && !validateFile(file) && <p className="text-xs text-red-600 mt-2">Invalid file type or size exceeds 5MB</p>}
                     <div className="mt-4">
                       <AnimatePresence>
@@ -173,11 +189,11 @@ export function CartPage() {
                 <input type="hidden" name="reply_to" />
                 <input type="hidden" name="message" />
                 <input type="hidden" name="order_summary" />
-                <input type="hidden" name="payment_image_url" />
-                <button disabled={!canSubmit} className={`w-full md:w-auto px-6 py-3 font-medium ${canSubmit ? 'bg-black text-white' : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`} type="submit" onClick={() => {
+                <input type="hidden" id ="payment_image_url" name="payment_image_url" />
+                <button disabled={!canSubmit || submitting} aria-busy={submitting} className={`w-full md:w-auto px-6 py-3 font-medium ${(!canSubmit || submitting) ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-black text-white'}`} type="submit" onClick={() => {
                   console.log('Checkout submit clicked', { fullName, phone, email, address, instructions, items, total });
                 }}>
-                  Submit Order
+                  {submitting ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</span> : 'Submit Order'}
                 </button>
                 {!envReady && <p className="mt-2 text-xs text-red-600">EmailJS is not fully configured. Please set service, template and public keys.</p>}
               </div>
@@ -200,7 +216,12 @@ export function CartPage() {
                         <p className="text-sm font-medium">{i.name}{i.variant ? ` · ${i.variant}` : ''}</p>
                         <p className="text-xs text-gray-600">Qty: {i.qty}</p>
                       </div>
-                      <p className="text-sm font-medium">{formatNGN(i.price * i.qty)}</p>
+                      <div className="flex items-center gap-3">
+                        <p className="text-sm font-medium">{formatNGN(i.price * i.qty)}</p>
+                        <button className="p-1 text-gray-500 hover:text-black" aria-label="Remove item" onClick={() => remove(i.id, i.variant)}>
+                          <Trash className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>)}
                   <div className="pt-2 border-t border-gray-100 flex justify-between">
                     <span className="text-sm text-gray-600">Total</span>

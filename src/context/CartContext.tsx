@@ -18,7 +18,7 @@ type CartAction =
   | { type: 'ADD'; item: Omit<CartItem, 'qty'>; qty?: number }
   | { type: 'INC'; id: string; delta?: number }
   | { type: 'DEC'; id: string; delta?: number }
-  | { type: 'REMOVE'; id: string }
+  | { type: 'REMOVE'; id: string; variant?: string }
   | { type: 'CLEAR' }
   | { type: 'LOAD'; state: CartState };
 const MAX_QTY = 99;
@@ -55,7 +55,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return { items, ...calcTotals(items) };
     }
     case 'REMOVE': {
-      const items = state.items.filter(i => i.id !== action.id);
+      const items = state.items.filter(i => !(i.id === action.id && i.variant === action.variant));
       return { items, ...calcTotals(items) };
     }
     case 'CLEAR':
@@ -68,7 +68,7 @@ type CartContextValue = CartState & {
   addItem: (item: Omit<CartItem, 'qty'>, qty?: number) => void;
   inc: (id: string, delta?: number) => void;
   dec: (id: string, delta?: number) => void;
-  remove: (id: string) => void;
+  remove: (id: string, variant?: string) => void;
   clear: () => void;
 };
 const CartContext = createContext<CartContextValue | null>(null);
@@ -96,7 +96,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     },
     inc: (id, delta) => dispatch({ type: 'INC', id, delta }),
     dec: (id, delta) => dispatch({ type: 'DEC', id, delta }),
-    remove: id => dispatch({ type: 'REMOVE', id }),
+    remove: (id, variant) => dispatch({ type: 'REMOVE', id, variant }),
     clear: () => dispatch({ type: 'CLEAR' })
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
