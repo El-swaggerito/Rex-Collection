@@ -28,5 +28,9 @@ export const pricelistImages: Record<string, string[]> = {
   ],
   'bucket-hat': [
     '/Bucket Hat.jpg'
+  ],
+  'longsleeve': [
+    '/Longsleeve.jpg',
+    '/Longsleeve1.jpg'
   ]
 };
