@@ -6,7 +6,7 @@ import { Button } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
 import { priceListProducts } from '../data/pricelist';
 export function HomePage() {
-  const featuredProducts = ['croptop', 'bucket-hat', 'facecap'].map(id => priceListProducts.find(p => p.id === id)).filter(Boolean) as typeof priceListProducts;
+  const featuredProducts = priceListProducts.filter(p => p.isNew);
   return <div className="w-full">
       {/* Hero Section */}
       <section className="relative h-screen w-full overflow-hidden">

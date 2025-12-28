@@ -5,6 +5,7 @@ export interface Product {
   category: 'Tops' | 'Bottoms' | 'Outerwear';
   image: string;
   description: string;
+  isNew?: boolean;
 }
 export const products: Product[] = [{
   id: '1',

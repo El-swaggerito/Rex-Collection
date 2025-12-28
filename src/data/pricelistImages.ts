@@ -32,5 +32,8 @@ export const pricelistImages: Record<string, string[]> = {
   'longsleeve': [
     '/Longsleeve.jpg',
     '/Longsleeve1.jpg'
+  ],
+  'tracksuit': [
+    '/Joggers.jpg'
   ]
 };
