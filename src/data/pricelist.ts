@@ -9,6 +9,6 @@ export const priceListProducts: Product[] = [
   { id: 'facecap', name: 'Facecap', price: 15000, category: 'Outerwear', image: asset('Facecap.png'), description: 'Classic facecap' },
   { id: 'headwarmer', name: 'Headwarmer', price: 10000, category: 'Outerwear', image: asset('Headwarmers.JPG'), description: 'Warm headwear' },
   { id: 'bucket-hat', name: 'Bucket Hat', price: 15000, category: 'Outerwear', image: asset('Bucket Hat.jpg'), description: 'Bucket hat' },
-  { id: 'longsleeve', name: 'Long Sleeve', price: 40000, category: 'Tops', image: asset('Longsleeve.jpg'), description: 'Premium long sleeve top', isNew: true }
-  ,{ id: 'tracksuit', name: 'Tracksuit', price: 50000, category: 'Outerwear', image: asset('Joggers.jpg'), description: 'Comfortable tracksuit set', isNew: true }
+  { id: 'longsleeve', name: 'Long Sleeve', price: 40000, category: 'Tops', image: asset('Longsleevedisplay.jpg'), description: 'Premium long sleeve top', isNew: true },
+  { id: 'tracksuit', name: 'Tracksuit', price: 50000, category: 'Outerwear', image: asset('Joggers.jpg'), description: 'Comfortable tracksuit set', isNew: true }
 ];
