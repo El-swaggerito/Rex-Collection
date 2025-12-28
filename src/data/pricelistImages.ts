@@ -1,39 +1,40 @@
+import { asset } from '../utils/assets';
 export const pricelistImages: Record<string, string[]> = {
   'roundneck': [
-    '/Roundneck.jpg',
-    '/Roundneck1.jpg',
-    '/Roundneck2.jpg',
-    '/Roundneck3.JPG',
-    '/Roundneck4.JPG'
+    asset('Roundneck.jpg'),
+    asset('Roundneck1.jpg'),
+    asset('Roundneck2.jpg'),
+    asset('Roundneck3.JPG'),
+    asset('Roundneck4.JPG')
   ],
   'joggers': [
-    '/Joggers.jpg'
+    asset('Joggers.jpg')
   ],
   'short': [
-    '/Short.jpg'
+    asset('Short.jpg')
   ],
   'tanktop': [
-    '/Tanktop.png'
+    asset('Tanktop.png')
   ],
   'croptop': [
-    '/Croptop.jpg',
-    '/Pink Cropped.jpg'
+    asset('Croptop.jpg'),
+    asset('Pink Cropped.jpg')
   ],
   'facecap': [
-    '/Facecap.png',
-    '/Facecap1.JPG'
+    asset('Facecap.png'),
+    asset('Facecap1.JPG')
   ],
   'headwarmer': [
-    '/Headwarmers.JPG'
+    asset('Headwarmers.JPG')
   ],
   'bucket-hat': [
-    '/Bucket Hat.jpg'
+    asset('Bucket Hat.jpg')
   ],
   'longsleeve': [
-    '/Longsleeve.jpg',
-    '/Longsleeve1.jpg'
+    asset('Longsleeve.jpg'),
+    asset('Longsleeve1.jpg')
   ],
   'tracksuit': [
-    '/Joggers.jpg'
+    asset('Joggers.jpg')
   ]
 };
