@@ -32,7 +32,7 @@ export const pricelistImages: Record<string, string[]> = {
   ],
   'longsleeve': [
     asset('Longsleeve.jpg'),
-    asset('Longsleeve1.jpg')
+    asset('Longsleevedisplay.jpg')
   ],
   'tracksuit': [
     asset('Joggers.jpg')
