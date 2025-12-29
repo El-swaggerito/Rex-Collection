@@ -5,6 +5,7 @@ type CartItem = {
   name: string;
   price: number;
   image: string;
+  imageFit?: 'cover' | 'contain';
   qty: number;
   category?: Product['category'];
   variant?: string;

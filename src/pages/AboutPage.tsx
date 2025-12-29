@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { asset } from '../utils/assets';
 export function AboutPage() {
   return <div className="pt-24 pb-20 w-full bg-white">
       {/* Hero */}
@@ -27,7 +28,7 @@ export function AboutPage() {
       <section className="w-full mb-24">
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="aspect-square md:aspect-auto h-full min-h-[500px]">
-            <img src="/lifestyle.jpeg" alt="Design Studio" className="w-full h-full object-cover" />
+            <img src={asset('lifestyle.jpeg')} alt="Design Studio" className="w-full h-full object-cover" />
           </div>
           <div className="bg-black text-white p-12 md:p-24 flex flex-col justify-center">
             <h2 className="text-3xl font-bold mb-6">OUR PHILOSOPHY</h2>

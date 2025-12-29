@@ -4,13 +4,14 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
 import { priceListProducts } from '../data/pricelist';
+import { asset } from '../utils/assets';
 export function HomePage() {
   const featuredProducts = priceListProducts.filter(p => p.isNew);
   return <div className="w-full">
       {/* Hero Section */}
       <section className="relative h-screen w-full overflow-hidden">
         <div className="absolute inset-0">
-          <img src="/hero.jpeg" alt="Hero Background" className="h-full w-full object-cover object-center" />
+          <img src={asset('hero.jpeg')} alt="Hero Background" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
@@ -54,13 +55,13 @@ export function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[{
             title: 'Tops',
-            image: '/Top.jpg'
+            image: asset('Top.jpg')
           }, {
             title: 'Bottoms',
-            image: '/Bottom.jpg'
+            image: asset('Bottom.jpg')
           }, {
             title: 'Outerwear',
-            image: '/outerwear.jpeg'
+            image: asset('outerwear.jpeg')
           }].map((collection, index) => <motion.div key={collection.title} initial={{
             opacity: 0,
             y: 20
@@ -74,7 +75,7 @@ export function HomePage() {
             duration: 0.6
           }} className="group relative aspect-[3/4] overflow-hidden cursor-pointer">
                 <Link to={`/shop?category=${collection.title}`}>
-                  <img src={collection.image} alt={collection.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={collection.image} alt={collection.title + ' Collection'} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <h3 className="text-3xl font-bold text-white uppercase tracking-widest">
@@ -174,7 +175,7 @@ export function HomePage() {
           }} transition={{
             duration: 0.8
           }} className="relative aspect-square md:aspect-[4/3]">
-              <img src="/lifestyle.jpeg" alt="Lifestyle" className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+              <img src={asset('lifestyle.jpeg')} alt="Lifestyle" className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
             </motion.div>
           </div>
         </div>

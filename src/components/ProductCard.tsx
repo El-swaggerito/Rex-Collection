@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
@@ -21,6 +20,7 @@ export function ProductCard({
   const priceNGN = useRawNGN ? product.price : toNGN(product.price);
   const hasDiscount = !!product.isNew;
   const discountedNGN = hasDiscount ? Math.round(priceNGN * 0.8) : null;
+  const fit = product.imageFit ?? 'cover';
   return <motion.div initial={{
     opacity: 0,
     y: 20
@@ -33,7 +33,7 @@ export function ProductCard({
     duration: 0.5
   }} className="group relative">
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+        <img src={product.image} alt={product.name} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-center' : 'object-contain p-2 bg-white'} transition-transform duration-700 group-hover:scale-105`} />
         {hasDiscount && <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1">
             20% OFF
           </div>}
@@ -50,6 +50,7 @@ export function ProductCard({
               name: product.name,
               price: product.price,
               image: product.image,
+              imageFit: product.imageFit,
               category: product.category
             }, 1);
             show('Added to cart');

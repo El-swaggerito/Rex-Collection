@@ -6,6 +6,8 @@ export interface Product {
   image: string;
   description: string;
   isNew?: boolean;
+  imageFit?: 'cover' | 'contain';
+  colors?: string[];
 }
 export const products: Product[] = [{
   id: '1',

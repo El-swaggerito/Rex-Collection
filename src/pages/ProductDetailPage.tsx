@@ -16,11 +16,13 @@ export function ProductDetailPage() {
   const images = pricelistImages[product.id] || [product.image];
   const [selectedImageIdx, setSelectedImageIdx] = useState<number>(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
+  const [selectedColor, setSelectedColor] = useState<string>('');
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   const { addItem } = useCart();
   const { show } = useToast();
   const hasDiscount = !!product.isNew;
   const discountedNGN = hasDiscount ? Math.round(product.price * 0.8) : null;
+  const fit = product.imageFit ?? 'cover';
   return <div className="pt-24 pb-20 min-h-screen bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <Link to="/shop" className="inline-flex items-center text-gray-500 hover:text-black mb-8 transition-colors">
@@ -35,11 +37,11 @@ export function ProductDetailPage() {
           }} animate={{
             opacity: 1
           }} className="aspect-[3/4] bg-gray-100 overflow-hidden w-full">
-              <img src={images[selectedImageIdx]} alt={product.name} className="h-full w-full object-cover object-center" />
+              <img src={images[selectedImageIdx]} alt={product.name} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-4 bg-white' : 'object-cover object-center'}`} />
             </motion.div>
             <div className="grid grid-cols-4 gap-4">
               {images.map((img, i) => <button key={i} onClick={() => setSelectedImageIdx(i)} className={`aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity ${selectedImageIdx === i ? 'ring-2 ring-black' : ''}`}>
-                  <img src={img} alt={`View ${i + 1}`} className="h-full w-full object-cover" />
+                  <img src={img} alt={`Preview ${i + 1}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2 bg-white' : 'object-cover'}`} />
                 </button>)}
             </div>
           </div>
@@ -83,19 +85,30 @@ export function ProductDetailPage() {
                   </button>)}
               </div>
             </div>
+            {product.colors && product.colors.length > 0 && <div className="mb-8">
+                <div className="flex justify-between mb-4">
+                  <span className="font-medium">Select Color</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {product.colors.map(color => <button key={color} onClick={() => setSelectedColor(color)} className={`h-12 flex items-center justify-center border transition-all ${selectedColor === color ? 'border-black bg-black text-white' : 'border-gray-200 hover:border-black text-gray-900'}`}>
+                      {color}
+                    </button>)}
+                </div>
+              </div>}
 
-            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize} onClick={() => {
+            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize || (product.colors && !selectedColor)} onClick={() => {
             addItem({
               id: product.id,
               name: product.name,
               price: product.price,
               image: product.image,
+              imageFit: product.imageFit,
               category: product.category,
-              variant: selectedSize
+              variant: `${selectedSize}${selectedColor ? ` · ${selectedColor}` : ''}`
             }, 1);
             show('Added to cart');
           }}>
-              {selectedSize ? 'Add to Cart' : 'Select a Size'}
+              {(!selectedSize || (product.colors && !selectedColor)) ? 'Select Size & Color' : 'Add to Cart'}
             </Button>
 
             <div className="space-y-4 border-t border-gray-100 pt-6">

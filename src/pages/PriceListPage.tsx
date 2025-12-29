@@ -1,16 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { formatNGN } from '../utils/currency';
+import { asset } from '../utils/assets';
 export function PriceListPage() {
   const items = [
-    { name: 'Roundneck', price: 35000, image: '/Roundneck.jpg' },
-    { name: 'Joggers', price: 25000, image: '/Joggers.jpg' },
-    { name: 'Short', price: 20000, image: '/Short.jpg' },
-    { name: 'Tanktop', price: 25000, image: '/Tanktop.jpg' },
-    { name: 'Croptop', price: 20000, image: '/Croptop.png' },
-    { name: 'Facecap', price: 15000, image: '/Facecap.png' },
-    { name: 'Headwarmer', price: 10000, image: '/Headwarmer.jpg' },
-    { name: 'Bucket Hat', price: 15000, image: '/Bucket Hat.jpg' }
+    { name: 'Roundneck', price: 35000, image: asset('Rex Apex Tee Display.jpg') },
+    { name: 'Joggers', price: 25000, image: asset('Joggers.jpg') },
+    { name: 'Short', price: 20000, image: asset('Short.jpg') },
+    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.png') },
+    { name: 'Croptop', price: 20000, image: asset('Croptop.jpg') },
+    { name: 'Facecap', price: 15000, image: asset('Facecap.png') },
+    { name: 'Headwarmer', price: 10000, image: asset('Headwarmers.JPG') },
+    { name: 'Bucket Hat', price: 15000, image: asset('Bucket Hat.jpg') }
   ];
   return <div className="pt-24 pb-20 min-h-screen bg-white">
       <div className="container mx-auto px-4 md:px-6">

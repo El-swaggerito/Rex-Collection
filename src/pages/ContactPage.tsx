@@ -30,16 +30,7 @@ export function ContactPage() {
                     <Mail className="h-6 w-6 text-black mt-1" />
                     <div>
                       <p className="font-medium">Email</p>
-                      <p className="text-gray-600">hello@rexclothing.com</p>
-                      <p className="text-gray-600">support@rexclothing.com</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <MapPin className="h-6 w-6 text-black mt-1" />
-                    <div>
-                      <p className="font-medium">Office</p>
-                      <p className="text-gray-600">123 Fashion District</p>
-                      <p className="text-gray-600">New York, NY 10012</p>
+                      <p className="text-gray-600"><a href="mailto:rexcollection12@gmail.com" className="underline">rexcollection12@gmail.com</a></p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">

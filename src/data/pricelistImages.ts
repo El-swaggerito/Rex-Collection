@@ -1,11 +1,8 @@
 import { asset } from '../utils/assets';
 export const pricelistImages: Record<string, string[]> = {
-  'roundneck': [
-    asset('Roundneck.jpg'),
-    asset('Roundneck1.jpg'),
-    asset('Roundneck2.jpg'),
-    asset('Roundneck3.JPG'),
-    asset('Roundneck4.JPG')
+  'rex-apex-tee': [
+    asset('Rex Apex Tee Black.jpg'),
+    asset('Rex Apex Tee Orange.jpg'),
   ],
   'joggers': [
     asset('Joggers.jpg')
@@ -14,7 +11,8 @@ export const pricelistImages: Record<string, string[]> = {
     asset('Short.jpg')
   ],
   'tanktop': [
-    asset('Tanktop.png')
+    asset('White Tanktop.png'),
+    asset('Black Tanktop.png')
   ],
   'croptop': [
     asset('Croptop.jpg'),
@@ -30,11 +28,31 @@ export const pricelistImages: Record<string, string[]> = {
   'bucket-hat': [
     asset('Bucket Hat.jpg')
   ],
-  'longsleeve': [
-    asset('Longsleeve.jpg'),
-    asset('Longsleevedisplay.jpg')
+  'blacklongsleeve': [
+    asset('BlackLongsleeveDisplay.jpg'),
+    asset('BlackLongsleeve.jpg')
   ],
-  'tracksuit': [
-    asset('Joggers.jpg')
+  'purplelongsleeve': [
+    asset('PurpleLongsleeveDisplay.jpg'),
+    asset('PurpleLongsleeve.jpg')
+  ],
+  'inferno-tee': [
+    asset('Rex Inferno Tee.jpg')
+  ],
+  'city-kings-tee': [
+    asset('City of kings tee.jpg')
+  ],
+  'angelic-empire-tee': [
+    asset('Angelic Empire Tee.jpg')
+  ],
+  'relentless-tee': [
+    asset('Rex Relentless Tee.JPG'),
+    asset('Rex Relentless Back Tee.JPG')
+  ],
+  'blacktracksuit': [
+    asset('Rex AstroWorld Tracksuits Black.jpg'),
+  ],
+  'bluetracksuit': [
+    asset('Rex AstroWorld Tracksuits Blue.jpg')
   ]
 };
