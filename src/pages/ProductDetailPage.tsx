@@ -23,6 +23,7 @@ export function ProductDetailPage() {
   const hasDiscount = !!product.isNew;
   const discountedNGN = hasDiscount ? Math.round(product.price * 0.8) : null;
   const fit = product.imageFit ?? 'cover';
+  const labels = product.id === 'relentless-tee' ? ['Front View', 'Back View'] : null;
   return <div className="pt-24 pb-20 min-h-screen bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <Link to="/shop" className="inline-flex items-center text-gray-500 hover:text-black mb-8 transition-colors">
@@ -36,12 +37,14 @@ export function ProductDetailPage() {
             opacity: 0
           }} animate={{
             opacity: 1
-          }} className="aspect-[3/4] bg-gray-100 overflow-hidden w-full">
-              <img src={images[selectedImageIdx]} alt={product.name} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-4 bg-white' : 'object-cover object-center'}`} />
+          }} className="aspect-[3/4] bg-gray-100 overflow-hidden w-full relative">
+              <img src={images[selectedImageIdx]} alt={`${product.name}${labels ? ' - ' + labels[selectedImageIdx] : ''}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-4 bg-white' : 'object-cover object-center'}`} />
+              {labels && <span className="absolute top-3 left-3 bg-black text-white text-xs font-semibold px-2 py-1 rounded">{labels[selectedImageIdx]}</span>}
             </motion.div>
             <div className="grid grid-cols-4 gap-4">
-              {images.map((img, i) => <button key={i} onClick={() => setSelectedImageIdx(i)} className={`aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity ${selectedImageIdx === i ? 'ring-2 ring-black' : ''}`}>
-                  <img src={img} alt={`Preview ${i + 1}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2 bg-white' : 'object-cover'}`} />
+              {images.map((img, i) => <button key={i} onClick={() => setSelectedImageIdx(i)} className={`relative aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity ${selectedImageIdx === i ? 'ring-2 ring-black' : ''}`}>
+                  <img src={img} alt={labels ? labels[i] : `Preview ${i + 1}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2 bg-white' : 'object-cover'}`} />
+                  {labels && <span className="absolute top-2 left-2 bg-black text-white text-[10px] px-2 py-0.5 rounded">{labels[i]}</span>}
                 </button>)}
             </div>
           </div>

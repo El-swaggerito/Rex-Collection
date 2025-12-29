@@ -102,12 +102,12 @@ export function CartPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm text-gray-600 mb-2">Full name</label>
-                    <input name="customer_name" value={fullName} onChange={e => setFullName(e.target.value)} className={`w-full border px-4 py-3 ${fullName && !validateName(fullName) ? 'border-red-500' : 'border-gray-200'}`} placeholder="e.g., Ridwan Babalola" />
+                    <input name="customer_name" value={fullName} onChange={e => setFullName(e.target.value)} className={`w-full border px-4 py-3 ${fullName && !validateName(fullName) ? 'border-red-500' : 'border-gray-200'}`} placeholder="e.g., John Doe" />
                     {fullName && !validateName(fullName) && <p className="text-xs text-red-600 mt-1">Enter at least 2 characters</p>}
                   </div>
                   <div>
                     <label className="block text-sm text-gray-600 mb-2">Contact phone</label>
-                    <input name="customer_phone" value={phone} onChange={e => setPhone(e.target.value)} className={`w-full border px-4 py-3 ${phone && !validatePhone(phone) ? 'border-red-500' : 'border-gray-200'}`} placeholder="+2348012345678" />
+                    <input name="customer_phone" value={phone} onChange={e => setPhone(e.target.value)} className={`w-full border px-4 py-3 ${phone && !validatePhone(phone) ? 'border-red-500' : 'border-gray-200'}`} placeholder="Your Contact Number" />
                     {phone && !validatePhone(phone) && <p className="text-xs text-red-600 mt-1">Enter 10–15 digits, optional +</p>}
                   </div>
                   <div className="md:col-span-2">

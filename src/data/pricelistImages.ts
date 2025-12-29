@@ -11,16 +11,19 @@ export const pricelistImages: Record<string, string[]> = {
     asset('Short.jpg')
   ],
   'tanktop': [
-    asset('White Tanktop.png'),
-    asset('Black Tanktop.png')
+    asset('White Tanktop.jpeg'),
+    asset('Black Tanktop.jpeg')
+    
   ],
   'croptop': [
+    asset('Pink Cropped.jpg'),
     asset('Croptop.jpg'),
-    asset('Pink Cropped.jpg')
+    asset('White croptop.png'),
+    asset('Black croptop.png')
   ],
   'facecap': [
-    asset('Facecap.png'),
-    asset('Facecap1.JPG')
+    asset('Facecap1.JPG'),
+    asset('Facecap.png')
   ],
   'headwarmer': [
     asset('Headwarmers.JPG')
