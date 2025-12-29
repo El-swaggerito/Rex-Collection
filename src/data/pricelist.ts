@@ -4,7 +4,7 @@ export const priceListProducts: Product[] = [
   { id: 'rex-apex-tee', name: 'Rex Apex Tee', price: 35000, category: 'Tops', image: asset('Rex Apex Tee Display.jpg'), description: 'Classic roundneck tee', isNew: true, imageFit: 'contain', colors: ['Black', 'Orange'] },
   { id: 'joggers', name: 'Joggers', price: 25000, category: 'Bottoms', image: asset('Joggers.jpg'), description: 'Comfort fit joggers' },
   { id: 'short', name: 'Short', price: 20000, category: 'Bottoms', image: asset('Short.jpg'), description: 'Casual shorts' },
-  { id: 'tanktop', name: 'Tanktop', price: 25000, category: 'Tops', image: asset('White Tanktop.png'), description: 'Sleeveless tank top' },
+  { id: 'tanktop', name: 'Tanktop', price: 25000, category: 'Tops', image: asset('White Tanktop.png'), description: 'Sleeveless tank top', colors: ['Black', 'White']},
   { id: 'croptop', name: 'Croptop', price: 20000, category: 'Tops', image: asset('Croptop.jpg'), description: 'Stylish crop top' },
   { id: 'facecap', name: 'Facecap', price: 15000, category: 'Outerwear', image: asset('Facecap.png'), description: 'Classic facecap', imageFit: 'contain' },
   { id: 'headwarmer', name: 'Headwarmer', price: 10000, category: 'Outerwear', image: asset('Headwarmers.JPG'), description: 'Warm headwear', imageFit: 'contain' },
