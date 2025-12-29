@@ -37,7 +37,7 @@ export function ContactPage() {
                     <Phone className="h-6 w-6 text-black mt-1" />
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-gray-600">+1 (555) 123-4567</p>
+                      <p className="text-gray-600">+234 907 087 6760</p>
                       <p className="text-sm text-gray-500 mt-1">
                         Mon-Fri, 9am-6pm EST
                       </p>
