@@ -20,8 +20,6 @@ export function ProductDetailPage() {
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   const { addItem } = useCart();
   const { show } = useToast();
-  const hasDiscount = !!product.isNew;
-  const discountedNGN = hasDiscount ? Math.round(product.price * 0.8) : null;
   const fit = product.imageFit ?? 'cover';
   const labels = product.id === 'relentless-tee' ? ['Front View', 'Back View'] : null;
   return <div className="pt-24 pb-20 min-h-screen bg-white">
@@ -53,14 +51,10 @@ export function ProductDetailPage() {
           <div className="flex flex-col">
             <div className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                {product.name}{hasDiscount && <span className="ml-3 align-middle text-xs font-semibold bg-red-600 text-white px-2 py-1">20% OFF</span>}
+                {product.name}
               </h1>
               <div className="flex items-center justify-between">
-                {!hasDiscount && <p className="text-2xl font-medium">{formatNGN(product.price)}</p>}
-                {hasDiscount && <div className="text-right">
-                    <p className="text-2xl font-bold text-red-600">{formatNGN(discountedNGN!)}</p>
-                    <p className="text-sm text-gray-400 line-through">{formatNGN(product.price)}</p>
-                  </div>}
+                <p className="text-2xl font-medium">{formatNGN(product.price)}</p>
                 <div className="flex items-center gap-1 text-sm text-gray-600">
                   <Star className="h-4 w-4 fill-black text-black" />
                   <span className="font-medium text-black">4.8</span>

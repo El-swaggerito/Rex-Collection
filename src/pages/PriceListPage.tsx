@@ -7,7 +7,7 @@ export function PriceListPage() {
     { name: 'Roundneck', price: 35000, image: asset('Rex Apex Tee Display.jpg') },
     { name: 'Joggers', price: 25000, image: asset('Joggers.jpg') },
     { name: 'Short', price: 20000, image: asset('Short.jpg') },
-    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.png') },
+    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.jpeg') },
     { name: 'Croptop', price: 20000, image: asset('Croptop.jpg') },
     { name: 'Facecap', price: 15000, image: asset('Facecap.png') },
     { name: 'Headwarmer', price: 10000, image: asset('Headwarmers.JPG') },

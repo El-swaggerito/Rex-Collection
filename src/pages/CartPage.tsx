@@ -73,7 +73,7 @@ export function CartPage() {
         setInstructions('');
         try {
           form.reset();
-        } catch {}
+        } catch (err) { void err; }
       } else {
         show(`Submission failed (${res.status})`);
       }
@@ -149,9 +149,7 @@ export function CartPage() {
                 <input type="hidden" name="reply_to" />
                 <input type="hidden" name="message" />
                 <input type="hidden" name="order_summary" />
-                <button disabled={!canSubmit || submitting} aria-busy={submitting} className={`w-full md:w-auto px-6 py-3 font-medium ${(!canSubmit || submitting) ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-black text-white'}`} type="submit" onClick={() => {
-                  console.log('Checkout submit clicked', { fullName, phone, email, address, instructions, items, total });
-                }}>
+                <button disabled={!canSubmit || submitting} aria-busy={submitting} className={`w-full md:w-auto px-6 py-3 font-medium ${(!canSubmit || submitting) ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-black text-white'}`} type="submit">
                   {submitting ? <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</span> : 'Submit Order'}
                 </button>
                 {!envReady && <p className="mt-2 text-xs text-red-600">EmailJS is not fully configured. Please set service, template and public keys.</p>}

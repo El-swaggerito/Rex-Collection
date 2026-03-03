@@ -36,7 +36,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     case 'ADD': {
       const qty = Math.min(action.qty ?? 1, MAX_QTY);
       const idx = state.items.findIndex(i => i.id === action.item.id && i.variant === action.item.variant);
-      let items = [...state.items];
+      const items = [...state.items];
       if (idx >= 0) {
         const existing = items[idx];
         const newQty = Math.min(existing.qty + qty, MAX_QTY);
@@ -82,12 +82,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         const parsed: CartState = JSON.parse(raw);
         dispatch({ type: 'LOAD', state: parsed });
       }
-    } catch {}
+    } catch (err) { void err; }
   }, []);
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
+    } catch (err) { void err; }
   }, [state]);
   const value: CartContextValue = {
     ...state,

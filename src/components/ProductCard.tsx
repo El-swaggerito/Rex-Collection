@@ -18,8 +18,6 @@ export function ProductCard({
   const { addItem } = useCart();
   const { show } = useToast();
   const priceNGN = useRawNGN ? product.price : toNGN(product.price);
-  const hasDiscount = !!product.isNew;
-  const discountedNGN = hasDiscount ? Math.round(priceNGN * 0.8) : null;
   const fit = product.imageFit ?? 'cover';
   return <motion.div initial={{
     opacity: 0,
@@ -34,9 +32,6 @@ export function ProductCard({
   }} className="group relative">
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
         <img src={product.image} alt={product.name} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-center' : 'object-contain p-2 bg-white'} transition-transform duration-700 group-hover:scale-105`} />
-        {hasDiscount && <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1">
-            20% OFF
-          </div>}
 
         {!disableQuickView && <>
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
@@ -71,11 +66,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-gray-500">{product.category}</p>
         </div>
-        {!hasDiscount && <p className="text-sm font-medium text-gray-900">{formatNGN(priceNGN)}</p>}
-        {hasDiscount && <div className="text-right">
-            <p className="text-sm font-semibold text-red-600">{formatNGN(discountedNGN!)}</p>
-            <p className="text-xs text-gray-400 line-through">{formatNGN(priceNGN)}</p>
-          </div>}
+        <p className="text-sm font-medium text-gray-900">{formatNGN(priceNGN)}</p>
       </div>
     </motion.div>;
 }
