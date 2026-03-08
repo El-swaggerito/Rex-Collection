@@ -17,7 +17,9 @@ export const pricelistImages: Record<string, string[]> = {
   ],
   'croptop': [
     asset('Pink Cropped.jpg'),
-    asset('Croptop.jpg'),
+    asset('Croptop.jpg')
+  ],
+  'female-croptop': [
     asset('White croptop.png'),
     asset('Black croptop.png')
   ],
