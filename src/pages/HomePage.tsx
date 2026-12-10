@@ -5,49 +5,11 @@ import { Button } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
 import { priceListProducts } from '../data/pricelist';
 import { asset } from '../utils/assets';
+import { ClothingRail } from '../components/ClothingRail';
 export function HomePage() {
   const featuredProducts = priceListProducts.filter(p => p.isNew);
   return <div className="w-full">
-      {/* Hero Section */}
-      <section className="relative h-screen w-full overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={asset('hero.webp')} alt="Hero Background" className="h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 bg-black/30" />
-        </div>
-
-        <div className="relative h-full container mx-auto px-4 md:px-6 flex flex-col justify-center items-start">
-          <motion.div initial={{
-          opacity: 0,
-          y: 30
-        }} animate={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.8,
-          delay: 0.2
-        }} className="max-w-2xl text-white">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
-              REDEFINE <br /> YOUR STYLE
-            </h1>
-            <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-lg leading-relaxed">
-              Minimalist aesthetics meets premium craftsmanship. Discover the
-              new collection designed for the modern individual.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/shop">
-                <Button size="lg" className=" text-black hover:bg-white hover:text-black border-none">
-                  Shop Collection
-                </Button>
-              </Link>
-              <Link to="/about">
-                <Button size="lg" variant="outline" className="text-white border-white ">
-                  Our Story
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ClothingRail />
 
       {/* Featured Collections */}
       <section className="py-20 bg-white">

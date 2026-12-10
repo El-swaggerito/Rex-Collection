@@ -10,3 +10,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare module 'virtual:rail-files' {
+  /** File names (e.g. "rex-apex-tee.png") found in public/rail/ at build time. */
+  const files: string[];
+  export default files;
+}

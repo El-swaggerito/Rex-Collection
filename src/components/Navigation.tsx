@@ -38,29 +38,31 @@ export function Navigation() {
   }];
   return <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white py-4 ${isScrolled ? 'md:bg-white/90 md:backdrop-blur-md md:shadow-sm md:py-4' : 'md:bg-transparent md:py-6'}`}>
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between">
-          {/* Mobile Menu Button */}
-          <button className="md:hidden p-2 -ml-2 text-black" onClick={() => setIsOpen(true)} aria-label="Open menu">
-            <Menu className="h-6 w-6" />
-          </button>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <div className="flex items-center justify-start">
+            {/* Mobile Menu Button */}
+            <button className="md:hidden p-2 -ml-2 text-black" onClick={() => setIsOpen(true)} aria-label="Open menu">
+              <Menu className="h-6 w-6" />
+            </button>
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 z-50">
-            <img src="/rex_logo.webp" alt="REX Logo" className="h-10 w-10 object-contain mix-blend-multiply" />
-            <span className="text-xl font-bold tracking-widest text-black hidden sm:block">
-              REX
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-5 lg:gap-8">
+              {navLinks.map(link => <Link key={link.name} to={link.path} className={`text-sm font-medium uppercase tracking-wider hover:text-gray-600 transition-colors ${location.pathname === link.path ? 'text-black border-b-2 border-black' : 'text-gray-800'}`}>
+                  {link.name}
+                </Link>)}
+            </nav>
+          </div>
+
+          {/* Logo (centered) */}
+          <Link to="/" className="flex items-center justify-center gap-2 z-50" aria-label="Rex Collection home">
+            <img src="/rex_logo.webp" alt="" className="hidden lg:block h-9 w-9 object-contain mix-blend-multiply" />
+            <span className="whitespace-nowrap text-base sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.2em] text-black">
+              REX COLLECTION
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map(link => <Link key={link.name} to={link.path} className={`text-sm font-medium uppercase tracking-wider hover:text-gray-600 transition-colors ${location.pathname === link.path ? 'text-black border-b-2 border-black' : 'text-gray-800'}`}>
-                {link.name}
-              </Link>)}
-          </nav>
-
           {/* Actions */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center justify-end space-x-2 sm:space-x-4">
             <button className="p-2 text-black hover:text-gray-600 transition-colors" aria-label="Search" onClick={() => setIsSearchOpen(true)}>
               <Search className="h-5 w-5" />
             </button>
