@@ -1,12 +1,11 @@
 import './index.css';
 import React from "react";
-import { render } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
 import { App } from "./App";
-render(
+createRoot(document.getElementById("root")!).render(
   <React.Fragment>
     <Analytics />
     <App />
-  </React.Fragment>,
-  document.getElementById("root")
+  </React.Fragment>
 );
