@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Star, Truck, Shield, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '../components/Button';
 import { priceListProducts } from '../data/pricelist';
 import { pricelistImages } from '../data/pricelistImages';
-import { formatNGN, toNGN } from '../utils/currency';
+import { formatNGN } from '../utils/currency';
+import { PolicyText } from '../components/PolicyText';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../components/ToastProvider';
 export function ProductDetailPage() {
@@ -15,9 +16,18 @@ export function ProductDetailPage() {
   const product = priceListProducts.find(p => p.id === id) || priceListProducts[0];
   const images = pricelistImages[product.id] || [product.image];
   const [selectedImageIdx, setSelectedImageIdx] = useState<number>(0);
-  const [selectedSize, setSelectedSize] = useState<string>('');
+  const sizes = product.sizes;
+  const isOneSize = sizes.length === 1;
+  const [selectedSize, setSelectedSize] = useState<string>(isOneSize ? sizes[0] : '');
   const [selectedColor, setSelectedColor] = useState<string>('');
-  const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  useEffect(() => {
+    setSelectedImageIdx(0);
+    setSelectedSize(product.sizes.length === 1 ? product.sizes[0] : '');
+    setSelectedColor('');
+  }, [product.id, product.sizes]);
+  const needsColor = !!product.colors && product.colors.length > 0;
+  const ready = !!selectedSize && (!needsColor || !!selectedColor);
+  const missing = [!selectedSize && 'Size', needsColor && !selectedColor && 'Color'].filter(Boolean).join(' & ');
   const { addItem } = useCart();
   const { show } = useToast();
   const fit = product.imageFit ?? 'cover';
@@ -41,7 +51,7 @@ export function ProductDetailPage() {
             </motion.div>
             <div className="grid grid-cols-4 gap-4">
               {images.map((img, i) => <button key={i} onClick={() => setSelectedImageIdx(i)} className={`relative aspect-square bg-gray-100 cursor-pointer hover:opacity-80 transition-opacity ${selectedImageIdx === i ? 'ring-2 ring-black' : ''}`}>
-                  <img src={img} alt={labels ? labels[i] : `Preview ${i + 1}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2 bg-white' : 'object-cover'}`} />
+                  <img loading="lazy" decoding="async" src={img} alt={labels ? labels[i] : `Preview ${i + 1}`} className={`h-full w-full ${fit === 'contain' ? 'object-contain p-2 bg-white' : 'object-cover'}`} />
                   {labels && <span className="absolute top-2 left-2 bg-black text-white text-[10px] px-2 py-0.5 rounded">{labels[i]}</span>}
                 </button>)}
             </div>
@@ -53,14 +63,7 @@ export function ProductDetailPage() {
               <h1 className="text-3xl md:text-4xl font-bold mb-4">
                 {product.name}
               </h1>
-              <div className="flex items-center justify-between">
-                <p className="text-2xl font-medium">{formatNGN(product.price)}</p>
-                <div className="flex items-center gap-1 text-sm text-gray-600">
-                  <Star className="h-4 w-4 fill-black text-black" />
-                  <span className="font-medium text-black">4.8</span>
-                  <span>(120 reviews)</span>
-                </div>
-              </div>
+              <p className="text-2xl font-medium">{formatNGN(product.price)}</p>
             </div>
 
             <p className="text-gray-600 leading-relaxed mb-8">
@@ -71,12 +74,12 @@ export function ProductDetailPage() {
 
             <div className="mb-8">
               <div className="flex justify-between mb-4">
-                <span className="font-medium">Select Size</span>
-                <button className="text-sm text-gray-500 underline hover:text-black">
+                <span className="font-medium">{isOneSize ? 'Size' : 'Select Size'}</span>
+                {!isOneSize && <button className="text-sm text-gray-500 underline hover:text-black">
                   Size Guide
-                </button>
+                </button>}
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+              <div className={`grid gap-3 ${isOneSize ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 sm:grid-cols-6'}`}>
                 {sizes.map(size => <button key={size} onClick={() => setSelectedSize(size)} className={`h-12 flex items-center justify-center border transition-all ${selectedSize === size ? 'border-black bg-black text-white' : 'border-gray-200 hover:border-black text-gray-900'}`}>
                     {size}
                   </button>)}
@@ -93,7 +96,7 @@ export function ProductDetailPage() {
                 </div>
               </div>}
 
-            <Button size="lg" fullWidth className="mb-6" disabled={!selectedSize || (product.colors && !selectedColor)} onClick={() => {
+            <Button size="lg" fullWidth className="mb-6" disabled={!ready} onClick={() => {
             addItem({
               id: product.id,
               name: product.name,
@@ -105,19 +108,8 @@ export function ProductDetailPage() {
             }, 1);
             show('Added to cart');
           }}>
-              {(!selectedSize || (product.colors && !selectedColor)) ? 'Select Size & Color' : 'Add to Cart'}
+              {ready ? 'Add to Cart' : `Select ${missing}`}
             </Button>
-
-            <div className="space-y-4 border-t border-gray-100 pt-6">
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <Truck className="h-5 w-5" />
-                <span>Free shipping on orders over {formatNGN(toNGN(200))}</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <Shield className="h-5 w-5" />
-                <span>2-year quality guarantee</span>
-              </div>
-            </div>
 
             {/* Accordion Details */}
             <div className="mt-12 space-y-4">
@@ -129,9 +121,9 @@ export function ProductDetailPage() {
               </div>
               <div className="border-b border-gray-200 pb-4">
                 <h3 className="font-medium mb-2">Shipping & Returns</h3>
-                <p className="text-sm text-gray-500">
-                  Free standard shipping. 30-day return policy.
-                </p>
+                <div className="space-y-4">
+                  <PolicyText headingClassName="text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1" paragraphClassName="text-sm text-gray-500 leading-relaxed mb-2 last:mb-0" />
+                </div>
               </div>
             </div>
           </div>

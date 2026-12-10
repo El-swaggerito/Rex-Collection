@@ -7,7 +7,7 @@ describe('CartContext', () => {
   beforeEach(() => {
     localStorage.clear();
   });
-  const item = { id: 'roundneck', name: 'Roundneck', price: 35000, category: 'Tops' as const, image: '/Rex Apex Tee Display.jpg', description: '' };
+  const item = { id: 'roundneck', name: 'Roundneck', price: 35000, category: 'Tops' as const, image: '/Rex Apex Tee Display.webp', description: '' };
   it('adds item and updates count/total', () => {
     const { result } = renderHook(() => useCart(), { wrapper });
     act(() => result.current.addItem(item, 1));

@@ -168,7 +168,7 @@ export function CartPage() {
               {(showItems || typeof window !== 'undefined' && window.innerWidth >= 1024) && <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="border border-gray-200 rounded p-4 space-y-4">
                   {items.length === 0 && <p className="text-gray-500 text-sm">Your cart is empty.</p>}
                   {items.map(i => <div key={i.id + (i.variant ?? '')} className="flex items-center gap-3">
-                      <img src={i.image} alt={i.name} className={`w-16 h-16 ${i.imageFit === 'contain' ? 'object-contain p-1 bg-white' : 'object-cover'} border border-gray-200`} />
+                      <img loading="lazy" decoding="async" src={i.image} alt={i.name} className={`w-16 h-16 ${i.imageFit === 'contain' ? 'object-contain p-1 bg-white' : 'object-cover'} border border-gray-200`} />
                       <div className="flex-1">
                         <p className="text-sm font-medium">{i.name}{i.variant ? ` · ${i.variant}` : ''}</p>
                         <p className="text-xs text-gray-600">Qty: {i.qty}</p>

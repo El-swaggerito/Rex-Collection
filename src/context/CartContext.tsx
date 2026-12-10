@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
-import { Product } from '../data/products';
+import { Product } from '../types/product';
+import { priceListProducts } from '../data/pricelist';
 type CartItem = {
   id: string;
   name: string;
@@ -80,7 +81,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed: CartState = JSON.parse(raw);
-        dispatch({ type: 'LOAD', state: parsed });
+        // Re-resolve images from the catalog so saved carts survive asset renames.
+        const items = parsed.items.map(i => {
+          const p = priceListProducts.find(x => x.id === i.id);
+          return p ? { ...i, image: p.image } : i;
+        });
+        dispatch({ type: 'LOAD', state: { ...parsed, items } });
       }
     } catch (err) { void err; }
   }, []);

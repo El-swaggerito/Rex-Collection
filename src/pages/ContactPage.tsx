@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { Button } from '../components/Button';
 export function ContactPage() {
   return <div className="pt-24 pb-20 min-h-screen bg-white">

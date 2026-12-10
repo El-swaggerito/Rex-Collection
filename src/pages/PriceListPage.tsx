@@ -1,17 +1,16 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { formatNGN } from '../utils/currency';
 import { asset } from '../utils/assets';
 export function PriceListPage() {
   const items = [
-    { name: 'Roundneck', price: 35000, image: asset('Rex Apex Tee Display.jpg') },
-    { name: 'Joggers', price: 25000, image: asset('Joggers.jpg') },
-    { name: 'Short', price: 20000, image: asset('Short.jpg') },
-    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.jpeg') },
-    { name: 'Croptop', price: 20000, image: asset('Croptop.jpg') },
-    { name: 'Facecap', price: 15000, image: asset('Facecap.png') },
-    { name: 'Headwarmer', price: 10000, image: asset('Headwarmers.JPG') },
-    { name: 'Bucket Hat', price: 15000, image: asset('Bucket Hat.jpg') }
+    { name: 'Roundneck', price: 35000, image: asset('Rex Apex Tee Display.webp') },
+    { name: 'Joggers', price: 25000, image: asset('Joggers.webp') },
+    { name: 'Short', price: 20000, image: asset('Short.webp') },
+    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.webp') },
+    { name: 'Croptop', price: 20000, image: asset('Croptop.webp') },
+    { name: 'Facecap', price: 15000, image: asset('Facecap.webp') },
+    { name: 'Headwarmer', price: 10000, image: asset('Headwarmers.webp') },
+    { name: 'Bucket Hat', price: 15000, image: asset('Bucket Hat.webp') }
   ];
   return <div className="pt-24 pb-20 min-h-screen bg-white">
       <div className="container mx-auto px-4 md:px-6">
@@ -35,7 +34,7 @@ export function PriceListPage() {
           delay: i * 0.05
         }} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
-                <img src={item.image} alt={item.name} className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="flex justify-between items-start">
                 <div>

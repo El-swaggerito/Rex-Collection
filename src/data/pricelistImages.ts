@@ -1,63 +1,63 @@
 import { asset } from '../utils/assets';
 export const pricelistImages: Record<string, string[]> = {
   'rex-apex-tee': [
-    asset('Rex Apex Tee Black.jpg'),
-    asset('Rex Apex Tee Orange.jpg'),
+    asset('Rex Apex Tee Black.webp'),
+    asset('Rex Apex Tee Orange.webp'),
   ],
   'joggers': [
-    asset('Joggers.jpg')
+    asset('Joggers.webp')
   ],
   'short': [
-    asset('Short.jpg')
+    asset('Short.webp')
   ],
   'tanktop': [
-    asset('White Tanktop.jpeg'),
-    asset('Black Tanktop.jpeg')
+    asset('White Tanktop.webp'),
+    asset('Black Tanktop.webp')
     
   ],
   'croptop': [
-    asset('Pink Cropped.jpg'),
-    asset('Croptop.jpg')
+    asset('Pink Cropped.webp'),
+    asset('Croptop.webp')
   ],
   'female-croptop': [
-    asset('White croptop.png'),
-    asset('Black croptop.png')
+    asset('White croptop.webp'),
+    asset('Black croptop.webp')
   ],
   'facecap': [
-    asset('Facecap1.JPG'),
-    asset('Facecap.png')
+    asset('Facecap1.webp'),
+    asset('Facecap.webp')
   ],
   'headwarmer': [
-    asset('Headwarmers.JPG')
+    asset('Headwarmers.webp')
   ],
   'bucket-hat': [
-    asset('Bucket Hat.jpg')
+    asset('Bucket Hat.webp')
   ],
   'blacklongsleeve': [
-    asset('BlackLongsleeveDisplay.jpg'),
-    asset('BlackLongsleeve.jpg')
+    asset('BlackLongsleeveDisplay.webp'),
+    asset('BlackLongsleeve.webp')
   ],
   'purplelongsleeve': [
-    asset('PurpleLongsleeveDisplay.jpg'),
-    asset('PurpleLongsleeve.jpg')
+    asset('PurpleLongsleeveDisplay.webp'),
+    asset('PurpleLongsleeve.webp')
   ],
   'inferno-tee': [
-    asset('Rex Inferno Tee.jpg')
+    asset('Rex Inferno Tee.webp')
   ],
   'city-kings-tee': [
-    asset('City of kings tee.jpg')
+    asset('City of kings tee.webp')
   ],
   'angelic-empire-tee': [
-    asset('Angelic Empire Tee.jpg')
+    asset('Angelic Empire Tee.webp')
   ],
   'relentless-tee': [
-    asset('Rex Relentless Tee.JPG'),
-    asset('Rex Relentless Back Tee.JPG')
+    asset('Rex Relentless Tee.webp'),
+    asset('Rex Relentless Back Tee.webp')
   ],
   'blacktracksuit': [
-    asset('Rex AstroWorld Tracksuits Black.jpg'),
+    asset('Rex AstroWorld Tracksuits Black.webp'),
   ],
   'bluetracksuit': [
-    asset('Rex AstroWorld Tracksuits Blue.jpg')
+    asset('Rex AstroWorld Tracksuits Blue.webp')
   ]
 };

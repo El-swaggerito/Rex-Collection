@@ -1,11 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
+import { SearchOverlay } from './SearchOverlay';
+import { socialLinks } from '../data/social';
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const closeSearch = useCallback(() => setIsSearchOpen(false), []);
   const location = useLocation();
   const { count } = useCart();
   useEffect(() => {
@@ -17,6 +21,7 @@ export function Navigation() {
   }, []);
   useEffect(() => {
     setIsOpen(false);
+    setIsSearchOpen(false);
   }, [location]);
   const navLinks = [{
     name: 'Home',
@@ -41,7 +46,7 @@ export function Navigation() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 z-50">
-            <img src="/rex_logo.jpg" alt="REX Logo" className="h-10 w-10 object-contain mix-blend-multiply" />
+            <img src="/rex_logo.webp" alt="REX Logo" className="h-10 w-10 object-contain mix-blend-multiply" />
             <span className="text-xl font-bold tracking-widest text-black hidden sm:block">
               REX
             </span>
@@ -56,7 +61,7 @@ export function Navigation() {
 
           {/* Actions */}
           <div className="flex items-center space-x-4">
-            <button className="p-2 text-black hover:text-gray-600 transition-colors" aria-label="Search">
+            <button className="p-2 text-black hover:text-gray-600 transition-colors" aria-label="Search" onClick={() => setIsSearchOpen(true)}>
               <Search className="h-5 w-5" />
             </button>
             <Link to="/cart" className="p-2 text-black hover:text-gray-600 transition-colors relative" aria-label="Cart">
@@ -89,7 +94,7 @@ export function Navigation() {
         }} className="fixed top-0 left-0 bottom-0 w-[80%] max-w-sm bg-white z-50 md:hidden flex flex-col shadow-2xl">
               <div className="p-6 flex justify-between items-center border-b">
                 <Link to="/" className="flex items-center gap-2">
-                  <img src="/rex_logo.jpg" alt="REX Logo" className="h-8 w-8 object-contain mix-blend-multiply" />
+                  <img src="/rex_logo.webp" alt="REX Logo" className="h-8 w-8 object-contain mix-blend-multiply" />
                   <span className="text-lg font-bold tracking-widest text-black">
                     REX
                   </span>
@@ -105,16 +110,20 @@ export function Navigation() {
               </nav>
               <div className="p-6 border-t bg-gray-50">
                 <p className="text-sm text-gray-500 mb-4">
-                  © 2024 REX Clothing
+                  © {new Date().getFullYear()} REX Clothing
                 </p>
                 <div className="flex space-x-4">
-                  {/* Social placeholders */}
-                  <div className="w-8 h-8 bg-gray-200 rounded-full"></div>
-                  <div className="w-8 h-8 bg-gray-200 rounded-full"></div>
+                  {socialLinks.map(({ name, href, Icon }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="w-10 h-10 flex items-center justify-center bg-gray-200 text-black rounded-full hover:bg-black hover:text-white transition-colors">
+                      <Icon className="h-5 w-5" />
+                    </a>)}
                 </div>
               </div>
             </motion.div>
           </>}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {isSearchOpen && <SearchOverlay onClose={closeSearch} />}
       </AnimatePresence>
     </header>;
 }

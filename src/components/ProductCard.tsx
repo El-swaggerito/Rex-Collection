@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
-import { Product } from '../data/products';
+import { Product } from '../types/product';
 import { toNGN, formatNGN } from '../utils/currency';
 import { useCart } from '../context/CartContext';
 import { useToast } from './ToastProvider';
@@ -31,7 +31,7 @@ export function ProductCard({
     duration: 0.5
   }} className="group relative">
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
-        <img src={product.image} alt={product.name} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-center' : 'object-contain p-2 bg-white'} transition-transform duration-700 group-hover:scale-105`} />
+        <img loading="lazy" decoding="async" src={product.image} alt={product.name} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-center' : 'object-contain p-2 bg-white'} transition-transform duration-700 group-hover:scale-105`} />
 
         {!disableQuickView && <>
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />

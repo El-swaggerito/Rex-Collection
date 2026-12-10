@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Navigation } from './components/Navigation';
@@ -27,16 +27,16 @@ function ScrollToTop() {
 export function App() {
   const [loading, setLoading] = useState(document.readyState !== 'complete');
   useEffect(() => {
-    const finish = () => {
-      setTimeout(() => setLoading(false), 3000);
+    if (!loading) return;
+    // Hide as soon as the page has loaded, but never block for more than 800ms.
+    const finish = () => setLoading(false);
+    const cap = window.setTimeout(finish, 800);
+    window.addEventListener('load', finish);
+    return () => {
+      window.clearTimeout(cap);
+      window.removeEventListener('load', finish);
     };
-    if (document.readyState === 'complete') {
-      finish();
-    } else {
-      window.addEventListener('load', finish);
-    }
-    return () => window.removeEventListener('load', finish);
-  }, []);
+  }, [loading]);
   return <Router>
       <CartProvider>
         <ToastProvider>
