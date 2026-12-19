@@ -1,12 +1,18 @@
+import { NewBadge } from '../components/NewBadge';
+import { cosmicLongSleeve, alienWearTee, reigningKingsSet, skullCap, tanktop } from '../data/pricelist';
 import { motion } from 'framer-motion';
 import { formatNGN } from '../utils/currency';
 import { asset } from '../utils/assets';
 export function PriceListPage() {
   const items = [
-    { name: 'Roundneck', price: 35000, image: asset('Rex Apex Tee Display.webp') },
+    cosmicLongSleeve,
+    alienWearTee,
+    reigningKingsSet,
+    skullCap,
+    { name: 'Roundneck', price: 35000, image: asset('rex-apex-orange.jpeg') },
     { name: 'Joggers', price: 25000, image: asset('Joggers.webp') },
     { name: 'Short', price: 20000, image: asset('Short.webp') },
-    { name: 'Tanktop', price: 25000, image: asset('White Tanktop.webp') },
+    tanktop,
     { name: 'Croptop', price: 20000, image: asset('Croptop.webp') },
     { name: 'Facecap', price: 15000, image: asset('Facecap.webp') },
     { name: 'Headwarmer', price: 10000, image: asset('Headwarmers.webp') },
@@ -34,7 +40,8 @@ export function PriceListPage() {
           delay: i * 0.05
         }} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
-                <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                <img loading="lazy" decoding="async" src={item.image} alt={item.name} className={`h-full w-full ${'imageFit' in item && item.imageFit === 'contain' ? 'object-contain bg-white' : 'object-cover object-center transition-transform duration-700 group-hover:scale-105'}`} />
+                {'isNew' in item && item.isNew && <NewBadge />}
               </div>
               <div className="flex justify-between items-start">
                 <div>

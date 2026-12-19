@@ -10,11 +10,11 @@ describe('product catalog', () => {
   });
   it('puts caps, bucket hats and headwarmers in Accessories with One size', () => {
     const acc = priceListProducts.filter(p => p.category === 'Accessories');
-    expect(acc.map(p => p.id).sort()).toEqual(['bucket-hat', 'facecap', 'headwarmer']);
+    expect(acc.map(p => p.id).sort()).toEqual(['bucket-hat', 'facecap', 'headwarmer', 'rex-skull-cap']);
     for (const p of acc) expect(p.sizes).toEqual(['One size']);
   });
   it('points every product image at an existing file in /public', () => {
-    const urls = [...priceListProducts.map(p => p.image), ...Object.values(pricelistImages).flat()];
+    const urls = [...priceListProducts.flatMap(p => [p.image, ...Object.values(p.colorImages ?? {})]), ...Object.values(pricelistImages).flat()];
     for (const u of urls) expect(existsSync(publicFile(u)), u).toBe(true);
   });
 });

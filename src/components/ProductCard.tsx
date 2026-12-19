@@ -1,3 +1,4 @@
+import { NewBadge } from './NewBadge';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
@@ -32,14 +33,15 @@ export function ProductCard({
   }} className="group relative">
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
         <img loading="lazy" decoding="async" src={product.image} alt={product.name} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-center' : 'object-contain p-2 bg-white'} transition-transform duration-700 group-hover:scale-105`} />
+        {product.isNew && <NewBadge />}
 
-        {!disableQuickView && <>
+        {!disableQuickView && !product.colorImages && <>
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
           <div className="absolute bottom-4 left-0 right-0 px-4 flex justify-between items-center opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
             <Link to={`/product/${product.id}`} className="flex-1 bg-white text-black py-3 px-4 text-sm font-medium uppercase tracking-wider hover:bg-black hover:text-white transition-colors text-center mr-2">
               Quick View
             </Link>
-            <button className="bg-white text-black p-3 hover:bg-black hover:text-white transition-colors" aria-label="Add to cart" onClick={() => {
+            {!product.disableQuickAdd && <button className="bg-white text-black p-3 hover:bg-black hover:text-white transition-colors" aria-label="Add to cart" onClick={() => {
             addItem({
               id: product.id,
               name: product.name,
@@ -51,7 +53,7 @@ export function ProductCard({
             show('Added to cart');
           }}>
               <ShoppingBag className="h-5 w-5" />
-            </button>
+            </button>}
           </div>
         </>}
       </div>
