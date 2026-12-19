@@ -2,12 +2,16 @@ export interface Product {
   id: string;
   name: string;
   price: number;
-  category: 'Tops' | 'Bottoms' | 'Outerwear';
+  category: 'Tops' | 'Bottoms' | 'Outerwear' | 'Accessories';
   image: string;
   description: string;
   isNew?: boolean;
   imageFit?: 'cover' | 'contain';
   colors?: string[];
+  sizes?: string[];
+  colorImages?: Record<string, string>;
+  fabricCare?: string;
+  disableQuickAdd?: boolean;
 }
 export const products: Product[] = [{
   id: '1',
