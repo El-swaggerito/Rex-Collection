@@ -1,19 +1,20 @@
 import { asset } from '../utils/assets';
 export const pricelistImages: Record<string, string[]> = {
-  'rex-apex-tee': [
-    asset('Rex Apex Tee Black.jpg'),
-    asset('Rex Apex Tee Orange.jpg'),
+  'rex-cosmic-edition': [
+    asset('rex-cosmic-both.jpeg'),
+    asset('rex-cosmic-front.jpeg'),
+    asset('rex-cosmic-back.jpeg'),
+  ],
+  'rex-alien-wear-tee': [
+    asset('rex-alien-wear-front.jpeg'),
+    asset('rex-alien-wear-back.jpeg'),
+    asset('rex-alien-wear-both.jpeg'),
   ],
   'joggers': [
     asset('Joggers.jpg')
   ],
   'short': [
     asset('Short.jpg')
-  ],
-  'tanktop': [
-    asset('White Tanktop.jpeg'),
-    asset('Black Tanktop.jpeg')
-    
   ],
   'croptop': [
     asset('Pink Cropped.jpg'),
@@ -32,14 +33,6 @@ export const pricelistImages: Record<string, string[]> = {
   ],
   'bucket-hat': [
     asset('Bucket Hat.jpg')
-  ],
-  'blacklongsleeve': [
-    asset('BlackLongsleeveDisplay.jpg'),
-    asset('BlackLongsleeve.jpg')
-  ],
-  'purplelongsleeve': [
-    asset('PurpleLongsleeveDisplay.jpg'),
-    asset('PurpleLongsleeve.jpg')
   ],
   'inferno-tee': [
     asset('Rex Inferno Tee.jpg')
